@@ -51,7 +51,6 @@ import rhwp  # noqa: E402
 from fastmcp.client import Client  # noqa: E402
 from fastmcp.exceptions import NotFoundError, ToolError  # noqa: E402
 from fastmcp.tools.function_tool import FunctionTool  # noqa: E402
-from pydantic import ValidationError  # noqa: E402
 from rhwp.ir.nodes import Block, HwpDocument  # noqa: E402
 from rhwp.mcp import tools  # noqa: E402
 from rhwp.mcp.server import build_server  # noqa: E402
@@ -359,9 +358,9 @@ class TestChunks:
 class TestErrorHandling:
     """입력 오류 / 런타임 오류 → 예외 raise (panic 아님).
 
-    fastmcp v3 의 in-process ``call_tool`` 은:
+    fastmcp 의 in-process ``call_tool`` 은:
 
-    - **입력 schema 위반** (Pydantic) → ``pydantic.ValidationError``
+    - **입력 schema 위반** → 검증 예외 (타입은 주 버전마다 다름 — 테스트는 MCP 응답으로 검증)
     - **도구 본체 런타임 오류** → ``fastmcp.exceptions.ToolError``
     - **알 수 없는 도구 이름** → ``fastmcp.exceptions.NotFoundError``
 
@@ -379,15 +378,21 @@ class TestErrorHandling:
 
     @pytest.mark.spec("v0.5.0/mcp#AC-3")
     def test_iter_blocks_invalid_kind(self, hwp_sample: Path) -> None:
-        """잘못된 enum 값 → ``pydantic.ValidationError`` (panic 아님)."""
+        """잘못된 enum 값 → MCP ``CallToolResult.isError=True`` 응답 (panic 아님)."""
         server = build_server()
-        with pytest.raises(ValidationError):
-            asyncio.run(
-                server.call_tool(
+
+        async def _call() -> Any:
+            async with Client(server) as client:
+                return await client.call_tool(
                     "iter_blocks",
                     {"path": str(hwp_sample), "kind": "not_a_real_kind"},
+                    raise_on_error=False,
                 )
-            )
+
+        result = asyncio.run(_call())
+        assert result.is_error
+        # ^ in-process 예외 타입은 fastmcp 주 버전마다 달라 wire 응답으로 검증
+        assert "not_a_real_kind" in str(result.content)
 
     def test_unknown_tool_name(self) -> None:
         server = build_server()
