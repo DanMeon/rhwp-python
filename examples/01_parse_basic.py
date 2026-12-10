@@ -16,7 +16,7 @@ import typer
 
 def main(
     path: PathLibPath = typer.Argument(
-        PathLibPath("external/rhwp/samples/aift.hwp"),
+        PathLibPath("external/rhwp/mydocs/pr/assets/issue7445/aift74/aift.hwp"),
         exists=False,  # ^ 기본값이 submodule 경로라 clone 여부에 따라 없을 수 있음 — 직접 확인
         help="HWP 또는 HWPX 파일 경로 (기본값은 submodule 샘플)",
     ),

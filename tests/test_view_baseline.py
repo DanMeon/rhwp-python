@@ -31,6 +31,7 @@ _REGEN_HINT = (
 
 
 @pytest.mark.spec("v0.4.0/view-renderer#AC-11")
+@pytest.mark.spec("v0.8.2/upstream-v0-9-sync#AC-2")
 def test_aift_to_ir_byte_equal_to_v0_3_2_baseline(hwp_sample: Path):
     """``aift.hwp`` 의 ``to_ir()`` JSON (source 제외) 이 v0.3.2 baseline 과 일치."""
     baseline = (BASELINE_DIR / "v0_3_2_aift_ir.json").read_text(encoding="utf-8")
@@ -39,6 +40,7 @@ def test_aift_to_ir_byte_equal_to_v0_3_2_baseline(hwp_sample: Path):
 
 
 @pytest.mark.spec("v0.4.0/view-renderer#AC-11")
+@pytest.mark.spec("v0.8.2/upstream-v0-9-sync#AC-3")
 def test_table_vpos_to_ir_byte_equal_to_v0_3_2_baseline(hwpx_sample: Path):
     """``table-vpos-01.hwpx`` 의 ``to_ir()`` JSON (source 제외) 이 v0.3.2 baseline 과 일치."""
     baseline = (BASELINE_DIR / "v0_3_2_table_vpos_01_ir.json").read_text(encoding="utf-8")

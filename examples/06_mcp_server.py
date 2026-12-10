@@ -25,7 +25,7 @@ from rhwp.mcp.server import build_server
 
 def main(
     path: PathLibPath = typer.Argument(
-        PathLibPath("external/rhwp/samples/aift.hwp"),
+        PathLibPath("external/rhwp/mydocs/pr/assets/issue7445/aift74/aift.hwp"),
         exists=False,
         help="HWP 또는 HWPX 파일 경로 (기본값은 fixture)",
     ),

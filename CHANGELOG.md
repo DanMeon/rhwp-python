@@ -5,6 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+상류 `edwardkim/rhwp` v0.9.2 흡수 (예정 버전 v0.8.2 PATCH — 릴리스 시 버전·날짜 확정). 공개 API / IR schema (`"1.1"`) 불변, 표면 신규 0. spec / ADR: [docs/roadmap/v0.8.2/upstream-v0-9-sync.md](docs/roadmap/v0.8.2/upstream-v0-9-sync.md) / [docs/design/v0.8.2/upstream-v0-9-sync-research.md](docs/design/v0.8.2/upstream-v0-9-sync-research.md).
+
+### Changed
+
+- `Document.to_ir()` 가 원문 지시어 `MEMO/…` 인 필드를 `FieldBlock(field_kind="memo")` 로 출고한다 (이전 `"unknown"`). 상류 파서의 필드 분류 개선을 흡수한 결과로, `"memo"` 는 schema `"1.1"` 의 기존 값이다. `aift.hwp` 기준 2 개 블록이 해당.
+- `verify_hwpx_roundtrip()` 이 위임하는 상류 `diff_documents` 의 비교 항목이 19 → 22 종으로 늘었다 (개체의 본문 배치 `ObjectFlowWithText`, 앵커 고정 `ObjectHoldAnchor`, 구역 표시 `SectionVisibility`). 시그니처·반환 타입 불변. `aift.hwpx` / `table-vpos-01.hwpx` 는 여전히 무손실.
+
+### Tests
+
+- HWP5 회귀 fixture `aift.hwp` 경로를 상류 이관 위치 `external/rhwp/mydocs/pr/assets/issue7445/aift74/aift.hwp` 로 변경 (`tests/conftest.py`, `benches/bench_gil.py`, `examples/` 기본값). 상류가 렌더 피델리티 미달로 `samples/` 밖으로 rename 한 것이며 파일은 바이트 동일 (git blob `dbc92dcc`).
+- `tests/baselines/v0_3_2_aift_ir.json` 재생성 — 위 메모 필드 분류 2 줄만 바뀜. `table-vpos-01.hwpx` baseline 은 불변.
+
+### Build
+
+- `external/rhwp` submodule pin `10f5c51e` (v0.7.17 + 68) → `c200afa5` (상류 `main` HEAD = v0.9.2 태그 `c5208776` + CI 설정 1 commit). pin 간 18,084 commit. 검증: 기존 `Cargo.lock` 없이 의존성을 새로 해석한 상태에서 `cargo check` / `cargo clippy --all-targets -D warnings` / `maturin develop --release` clean, `rhwp.rhwp_core_version() == "0.9.2"`, `pytest -m "not slow"` 607 passed / 2 skipped.
+- `Cargo.toml` 의 `[workspace]` 에 `exclude = ["external/rhwp"]` — 상류 0.9.x 가 자체 workspace 를 선언해 제외하지 않으면 빌드가 시작되지 않는다.
+- `src/document.rs` — 상류 `DocumentCore::get_bin_data` 반환이 `Option<&[u8]>` → `Option<Vec<u8>>` 로 바뀐 데 맞춰 borrow 조정. 동작 동일.
+- Cargo workspace 제외와 `get_bin_data` 대응은 외부 기여 PR #37 (leo-yssa) 의 커밋을 작성자 기록째 채택.
+
 ## [0.8.1] — 2026-07-07
 
 PATCH release. 상류 `edwardkim/rhwp` 의 HWPX serializer fidelity 개선을 흡수한다 — 특히 본 프로젝트가 보고한 이슈 [#1451](https://github.com/edwardkim/rhwp/issues/1451) (legacy 도형 `shapeComment` 미직렬화) 이 상류에서 해결되어, `verify_hwpx_roundtrip` 의 보존 boundary 가 도형 shapeComment 까지 실질 확대됐다. 공개 API / IR schema (`"1.1"`) 불변, 표면 신규 0. spec / ADR: [docs/roadmap/v0.8.1/hwpx-fidelity-sync.md](docs/roadmap/v0.8.1/hwpx-fidelity-sync.md) / [docs/design/v0.8.1/hwpx-fidelity-sync-research.md](docs/design/v0.8.1/hwpx-fidelity-sync-research.md).

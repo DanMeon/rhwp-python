@@ -652,3 +652,5 @@ v0.4.0+ 신규 spec 의 인수조건 ↔ 테스트 매핑. 기존 v0.1.0 ~ v0.3.
 | v0.8.1/hwpx-fidelity-sync | AC-2 | `tests/test_hwpx_writeback.py::TestVerifyReport::test_preserved_document_is_ok_with_invariant` |
 | v0.8.1/hwpx-fidelity-sync | AC-3 | `tests/test_hwpx_writeback.py::TestVerifyReport::test_shapecomment_document_roundtrips_lossless` |
 | v0.8.1/hwpx-fidelity-sync | AC-4 | `tests/test_hwpx_writeback.py::TestVerifyReport::test_report_surfaces_differences_when_constructed_lossy` |
+| v0.8.2/upstream-v0-9-sync | AC-2 | `tests/test_view_baseline.py::test_aift_to_ir_byte_equal_to_v0_3_2_baseline` |
+| v0.8.2/upstream-v0-9-sync | AC-3 | `tests/test_view_baseline.py::test_table_vpos_to_ir_byte_equal_to_v0_3_2_baseline` |

@@ -24,6 +24,8 @@ import rhwp
 #   샘플은 rhwp 코어 submodule (external/rhwp) 내부 samples/ 디렉터리에 있음
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = REPO_ROOT / "external" / "rhwp" / "samples"
+# ^ 상류가 samples/ 밖 이슈 자산으로 이관 (edwardkim/rhwp#7445) — tests/conftest.py 와 같은 경로
+HWP_SAMPLE = REPO_ROOT / "external" / "rhwp" / "mydocs/pr/assets/issue7445/aift74/aift.hwp"
 
 
 def parse_task(path: str) -> int:
@@ -95,7 +97,7 @@ def main() -> None:
     args = parser.parse_args()
 
     files = [
-        str(SAMPLES / "aift.hwp"),
+        str(HWP_SAMPLE),
         str(SAMPLES / "table-vpos-01.hwpx"),
         str(SAMPLES / "tac-img-02.hwpx"),
     ]

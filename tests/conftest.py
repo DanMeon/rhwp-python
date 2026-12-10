@@ -10,6 +10,8 @@ import rhwp
 #   샘플은 rhwp 코어 submodule (external/rhwp) 내부 samples/ 디렉터리에 있음
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = REPO_ROOT / "external" / "rhwp" / "samples"
+# ^ 상류가 렌더 피델리티 미달로 samples/ 밖 이슈 자산으로 이관 (edwardkim/rhwp#7445, 바이트 동일)
+HWP_SAMPLE = REPO_ROOT / "external" / "rhwp" / "mydocs/pr/assets/issue7445/aift74/aift.hwp"
 
 
 @pytest.fixture(scope="session")
@@ -19,7 +21,7 @@ def samples_dir() -> Path:
 
 @pytest.fixture(scope="session")
 def hwp_sample() -> Path:
-    return SAMPLES / "aift.hwp"
+    return HWP_SAMPLE
 
 
 @pytest.fixture(scope="session")

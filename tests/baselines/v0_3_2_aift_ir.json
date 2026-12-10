@@ -75828,7 +75828,7 @@
     },
     {
       "kind": "field",
-      "field_kind": "unknown",
+      "field_kind": "memo",
       "cached_value": null,
       "raw_instruction": "MEMO/65535/1/1517431184/31247371/user/\\;;",
       "field_type_code": null,
@@ -75877,7 +75877,7 @@
     },
     {
       "kind": "field",
-      "field_kind": "unknown",
+      "field_kind": "memo",
       "cached_value": null,
       "raw_instruction": "MEMO/65535/2/1650281184/31247371/user/\\;;",
       "field_type_code": null,
