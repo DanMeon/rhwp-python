@@ -82,7 +82,8 @@ class TestMcpRenderPagePng:
 
         result = render_page_png(str(hwp_sample), 0)
         assert isinstance(result, ImageContent)
-        assert result.type == "image"
-        assert result.mimeType == "image/png"
-        png = base64.b64decode(result.data)
+        wire = result.model_dump(by_alias=True, mode="json")
+        assert wire["type"] == "image"
+        assert wire["mimeType"] == "image/png"
+        png = base64.b64decode(wire["data"])
         assert png[:8] == PNG_MAGIC

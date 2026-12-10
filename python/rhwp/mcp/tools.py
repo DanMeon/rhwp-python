@@ -246,7 +246,7 @@ def render_page_png(
     """HWP 또는 HWPX 의 특정 페이지를 PNG 로 렌더해 fastmcp ``ImageContent`` 반환.
 
     VLM (Vision-Language Model — Claude / GPT-4V / Gemini 등) 의 시각 입력 1차
-    시민. fastmcp v3 의 ``ImageContent`` 표준 (base64 + ``mimeType="image/png"``)
+    시민. MCP ``ImageContent`` 표준 (base64 + ``mimeType="image/png"``)
     으로 출고 → MCP client (Claude Desktop / Cline / Cursor) 가 LLM 메시지의
     ``image`` content block 으로 자동 wire — bytes 반환 후 클라이언트 측 base64
     변환은 비결정 dict 가 되므로 거부.
@@ -267,8 +267,11 @@ def render_page_png(
         ``ImageContent(type="image", data=base64-encoded PNG, mimeType="image/png")``.
     """
     png_bytes = rhwp.parse(path).render_png(page, scale=scale, max_pixels=max_pixels)
-    return ImageContent(
-        type="image",
-        data=base64.b64encode(png_bytes).decode("ascii"),
-        mimeType="image/png",
+    # ^ MCP wire 필드명으로 생성 — 파이썬 속성명은 SDK 주 버전마다 다름 (mimeType/mime_type)
+    return ImageContent.model_validate(
+        {
+            "type": "image",
+            "data": base64.b64encode(png_bytes).decode("ascii"),
+            "mimeType": "image/png",
+        }
     )
